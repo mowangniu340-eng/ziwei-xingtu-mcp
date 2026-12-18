@@ -1,0 +1,34 @@
+{
+  "bin": {
+    "ziwei-xingtu-mcp": "src/server.js"
+  },
+  "dependencies": {},
+  "description": "紫微星图 Ziwei Xingtu — 紫微斗数知识图谱 MCP 数据服务：28,758 节点 / 35,242 边，SQLite+FTS5 全文检索，任何 MCP 客户端可接入把图谱当推理知识依据",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "files": [
+    "src",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ziwei-doushu",
+    "紫微斗数",
+    "knowledge-graph",
+    "知识图谱",
+    "ziwei-xingtu",
+    "紫微星图"
+  ],
+  "license": "MIT",
+  "main": "src/server.js",
+  "name": "ziwei-xingtu-mcp",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/test.js"
+  },
+  "version": "1.0.0"
+}
