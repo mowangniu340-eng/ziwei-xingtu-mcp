@@ -28,7 +28,10 @@
   "name": "ziwei-xingtu-mcp",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node test/test.js"
+    "test": "node test/test.js",
+    "build:graph": "node scripts/build-visible-graph.mjs",
+    "deploy:graph:staging": "node scripts/build-visible-graph.mjs && npx -y wrangler@4 deploy -c cloudflare/wrangler.staging.toml",
+    "deploy:graph": "node scripts/build-visible-graph.mjs && npx -y wrangler@4 deploy -c cloudflare/wrangler.toml"
   },
   "version": "1.0.0"
 }

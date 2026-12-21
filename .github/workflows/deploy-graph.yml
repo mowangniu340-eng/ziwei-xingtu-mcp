@@ -1,0 +1,40 @@
+name: Deploy graph worker
+
+# push 到 main 只部署 staging 验证；生产切换手动 workflow_dispatch 选择 production
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/**"
+      - "scripts/build-visible-graph.mjs"
+      - "data/**"
+      - ".github/workflows/deploy-graph.yml"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "部署目标"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-visible-graph.mjs
+      - name: Deploy staging
+        if: ${{ github.event_name == 'push' || inputs.target == 'staging' }}
+        run: npx -y wrangler@4 deploy -c cloudflare/wrangler.staging.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy production
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'production' }}
+        run: npx -y wrangler@4 deploy -c cloudflare/wrangler.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
