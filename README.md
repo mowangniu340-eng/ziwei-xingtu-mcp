@@ -102,6 +102,12 @@ npm test   # 断言节点/边数，更新后同步修改 test/test.js 中的期�
 
 缓存库以数据文件哈希命名，数据更新后首次启动会自动重建索引，旧缓存可手动删除。
 
+## Cloudflare 图谱 Worker
+
+图谱查询 Worker（`ziwei-xingtu-graph`）代码与数据均在本仓：`cloudflare/src/index.js` + `data/graph.json.gz.base64`，部署时生成可见版资产（剔除引用层，26,910 节点 / 33,516 边）。观星阁应用经 service binding 调用 `POST /query`、`POST /batch`、`GET /health`，应用仓不保存图谱数据与 Worker 代码。
+
+部署：push 到 main 自动部署 staging（`ziwei-xingtu-graph-staging`）验证；生产切换在 Actions 手动 workflow_dispatch 选择 production。需仓库 Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。回滚：重新部署上一版本 Worker，或在 Cloudflare 回滚到上一部署版本；service binding 名称不变，应用侧无需改动。
+
 ## 定位说明
 
 本服务只做**图谱数据接口**，不含排盘与解读：排盘（确定性算法）与 AI 解读在配套的「观星阁 Guanxing」紫微斗数 Agent 项目中。典型组合：Agent 排盘 → 调 `chart_subgraph` 取依据 → 大模型综合推理并标注出处。图谱中查不到依据时应明说依据不足，不要编造。
