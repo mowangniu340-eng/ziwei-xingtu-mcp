@@ -1,0 +1,13 @@
+# Staging 验证用（与生产同代码同数据，不同 Worker 名，零生产影响）
+name = "ziwei-xingtu-graph-staging"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[observability]
+enabled = true
